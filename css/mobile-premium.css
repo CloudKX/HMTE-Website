@@ -34,7 +34,7 @@ body::after {
   justify-content: center !important;
   align-items: center !important;
   position: relative;
-  overflow: hidden;
+  overflow: visible; /* jangan potong cahaya logo */
 }
 
 /* Ambient glow */
