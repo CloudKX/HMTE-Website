@@ -22,22 +22,6 @@ function _evImgPath(src) {
   return p.startsWith('/') ? p : '/' + p;
 }
 
-function _evObserve(container) {
-  if (!container || typeof IntersectionObserver === 'undefined') {
-    if (container) container.querySelectorAll('.ev-card').forEach(function(c){ c.classList.add('is-visible'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries, obs) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
-
-  container.querySelectorAll('.ev-card:not([data-io])').forEach(function(card) {
-    card.setAttribute('data-io','1'); io.observe(card);
-  });
-}
-
 // ── Card: Event Utama (1 kartu besar) ────────────────────────────────
 
 function _evMainCard(ev) {
@@ -58,7 +42,7 @@ function _evMainCard(ev) {
     '<div class="ev-main-card" style="cursor:pointer;" onclick="openEventModal(window._evRegistry[\'' + key + '\'])">' +
       '<div class="ev-main-cover">' +
         '<span class="ev-main-badge">⭐ EVENT TERDEKAT</span>' +
-        '<img src="' + img + '" alt="' + ev.title + '"' +
+        '<img src="' + img + '" alt="' + ev.title + '" loading="lazy" decoding="async"' +
              ' onerror="this.onerror=null;this.src=\'/img/logohmte.png\';" />' +
       '</div>' +
       '<div class="ev-main-body">' +
@@ -84,7 +68,6 @@ function createEventCardHTML(ev, index, variant) {
 
   var img     = _evImgPath(ev.imgSrc);
   var date    = _evFormatDate(ev.date);
-  var delay   = (index * 110 + 60) + 'ms';
   var archive = (variant === 'archive');
   var key     = _evRegister(ev);
 
@@ -123,12 +106,12 @@ function createEventCardHTML(ev, index, variant) {
 
   return (
     '<div class="ev-card' + (archive ? ' ev-card-archive' : '') + '"' +
-         ' style="transition-delay:' + delay + ';border-color:' + borderColor + ';cursor:pointer;"' +
+         ' style="border-color:' + borderColor + ';cursor:pointer;"' +
          ' onclick="openEventModal(window._evRegistry[\'' + key + '\'])">' +
 
       '<div class="ev-card-cover">' +
         '<span class="ev-card-badge ' + badgeClass + '">' + badgeText + '</span>' +
-        '<img src="' + img + '" alt="' + ev.title + '"' +
+        '<img src="' + img + '" alt="' + ev.title + '" loading="lazy" decoding="async"' +
              ' onerror="this.onerror=null;this.src=\'/img/logohmte.png\';" />' +
       '</div>' +
 
@@ -142,6 +125,9 @@ function createEventCardHTML(ev, index, variant) {
     '</div>'
   );
 }
+
+// Jumlah kartu arsip per muat (12 pas untuk 2, 3, dan 4 kolom)
+var EV_PER_PAGE = 12;
 
 // ── RENDER UTAMA ─────────────────────────────────────────────────────
 
@@ -194,7 +180,6 @@ async function loadEventListPage() {
         upcomingWrap.innerHTML = others
           .map(function(ev,i){ return createEventCardHTML(ev, i, 'upcoming'); })
           .join('');
-        _evObserve(upcomingWrap);
       } else {
         upcomingWrap.innerHTML = '';
       }
@@ -207,13 +192,13 @@ async function loadEventListPage() {
   if (completed.length) {
     if (divider) divider.style.display = '';
 
-    var limit   = 10;
+    var limit   = EV_PER_PAGE;
     var shown   = completed.slice(0, limit);
     var rest    = completed.slice(limit);
 
     archiveWrap.innerHTML =
       '<div class="ev-archive-header">' +
-        '<div class="ev-archive-eyebrow">Dokumentasi</div>' +
+        '<div class="ev-eyebrow">Dokumentasi</div>' +
         '<h2 class="ev-archive-title">Arsip Kegiatan</h2>' +
         '<p class="ev-archive-sub">Dokumentasi kegiatan HMTE yang telah terlaksana.</p>' +
       '</div>' +
@@ -227,7 +212,6 @@ async function loadEventListPage() {
         : '');
 
     window._evArchiveRest = rest;
-    _evObserve(document.getElementById('ev-archive-grid'));
   } else {
     if (divider) divider.style.display = 'none';
     archiveWrap.innerHTML = '';
@@ -240,13 +224,13 @@ window.evLoadMore = function() {
   var startIdx = grid.querySelectorAll('.ev-card').length;
   grid.insertAdjacentHTML('beforeend',
     window._evArchiveRest
+      .slice(0, EV_PER_PAGE)
       .map(function(ev,i){ return createEventCardHTML(ev, startIdx+i, 'archive'); })
       .join('')
   );
-  window._evArchiveRest = [];
+  window._evArchiveRest = window._evArchiveRest.slice(EV_PER_PAGE);
   var btn = document.querySelector('[onclick="evLoadMore()"]');
-  if (btn) btn.parentElement.remove();
-  _evObserve(grid);
+  if (btn && !window._evArchiveRest.length) btn.parentElement.remove();
 };
 
 /* ── EXPORTS ── */
