@@ -100,59 +100,85 @@
     </section>
 
     <!-- 4. Meet the Team -->
+    <!-- Susunan digambar seperti diagram satu garis: pimpinan, busbar, lalu feeder -->
     <section class="kp-team">
-      <h2 class="kp-title">Meet the Team</h2>
-      <div class="kp-bar"></div>
+      <p class="kp-eyebrow">Struktur Pengurus</p>
+      <h2 class="kp-title">Meet the <em>Team</em></h2>
+      <p class="kp-lede">Klik foto untuk mengenal tiap divisi.</p>
 
-      <div class="kp-grid">
-        <button type="button" class="kp-card kp-card--yellow" data-divisi="bph_ketua">
-          <span class="kp-card__icon"><i class="fas fa-star"></i></span>
-          <span class="kp-card__title">KAHIM</span>
-          <span class="kp-card__sub">Ketua Himpunan</span>
+      <div class="kp-leads">
+        <button type="button" class="kp-card kp-card--lead" data-divisi="bph_ketua">
+          <img src="img/kepengurusan/kahim/1.webp" width="720" height="960" alt="Ketua Himpunan" loading="lazy" decoding="async">
+          <span class="kp-card__text">
+            <span class="kp-card__title">Ketua Himpunan</span>
+            <span class="kp-card__sub">Kahim</span>
+          </span>
         </button>
-
-        <button type="button" class="kp-card kp-card--yellow" data-divisi="bph_wakil">
-          <span class="kp-card__icon"><i class="fas fa-star-half-alt"></i></span>
-          <span class="kp-card__title">WAKAHIM</span>
-          <span class="kp-card__sub">Wakil Ketua Himpunan</span>
-        </button>
-
-        <button type="button" class="kp-card kp-card--yellow" data-dept="bph_inner">
-          <span class="kp-card__icon"><i class="fas fa-briefcase"></i></span>
-          <span class="kp-card__title">BPH</span>
-          <span class="kp-card__sub">2 Divisi &rarr;</span>
-        </button>
-
-        <button type="button" class="kp-card kp-card--teal" data-dept="pengmah">
-          <span class="kp-card__icon"><i class="fas fa-users"></i></span>
-          <span class="kp-card__title">Pengembangan<br>Mahasiswa</span>
-          <span class="kp-card__sub">3 Divisi &rarr;</span>
-        </button>
-
-        <button type="button" class="kp-card kp-card--purple" data-divisi="kwu">
-          <span class="kp-card__icon"><i class="fas fa-briefcase"></i></span>
-          <span class="kp-card__title">Kewirausahaan</span>
-          <span class="kp-card__sub">Divisi KWU</span>
-        </button>
-
-        <button type="button" class="kp-card kp-card--red" data-dept="iptek">
-          <span class="kp-card__icon"><i class="fas fa-microchip"></i></span>
-          <span class="kp-card__title">Iptek</span>
-          <span class="kp-card__sub">2 Divisi &rarr;</span>
-        </button>
-
-        <button type="button" class="kp-card kp-card--orange" data-dept="minfo">
-          <span class="kp-card__icon"><i class="fas fa-photo-video"></i></span>
-          <span class="kp-card__title">Minfo</span>
-          <span class="kp-card__sub">2 Divisi &rarr;</span>
-        </button>
-
-        <button type="button" class="kp-card kp-card--blue" data-dept="humaniora">
-          <span class="kp-card__icon"><i class="fas fa-handshake"></i></span>
-          <span class="kp-card__title">Humaniora</span>
-          <span class="kp-card__sub">3 Divisi &rarr;</span>
+        <button type="button" class="kp-card kp-card--lead" data-divisi="bph_wakil">
+          <img src="img/kepengurusan/wakahim/1.webp" width="720" height="960" alt="Wakil Ketua Himpunan" loading="lazy" decoding="async">
+          <span class="kp-card__text">
+            <span class="kp-card__title">Wakil Ketua Himpunan</span>
+            <span class="kp-card__sub">Wakahim</span>
+          </span>
         </button>
       </div>
+
+      <ul class="kp-bus">
+        <li class="kp-feeder">
+          <button type="button" class="kp-card" data-dept="bph_inner">
+            <span class="kp-card__photo"><img src="img/kepengurusan/bph/1.webp" width="720" height="960" alt="" loading="lazy" decoding="async"></span>
+            <span class="kp-card__text">
+              <span class="kp-card__title">Badan Pengurus Harian</span>
+              <span class="kp-card__sub">Bendahara, Sekretaris</span>
+            </span>
+          </button>
+        </li>
+        <li class="kp-feeder">
+          <button type="button" class="kp-card" data-dept="pengmah">
+            <span class="kp-card__photo"><img src="img/kepengurusan/mikat/1.webp" width="720" height="960" alt="" loading="lazy" decoding="async"></span>
+            <span class="kp-card__text">
+              <span class="kp-card__title">Pengembangan Mahasiswa</span>
+              <span class="kp-card__sub">Mikat, PSDM, Event</span>
+            </span>
+          </button>
+        </li>
+        <li class="kp-feeder">
+          <button type="button" class="kp-card" data-divisi="kwu">
+            <span class="kp-card__photo"><img src="img/kepengurusan/kwu/1.webp" width="720" height="960" alt="" loading="lazy" decoding="async"></span>
+            <span class="kp-card__text">
+              <span class="kp-card__title">Kewirausahaan</span>
+              <span class="kp-card__sub">Divisi KWU</span>
+            </span>
+          </button>
+        </li>
+        <li class="kp-feeder">
+          <button type="button" class="kp-card" data-dept="iptek">
+            <span class="kp-card__photo"><img src="img/kepengurusan/ristek/1.webp" width="720" height="960" alt="" loading="lazy" decoding="async"></span>
+            <span class="kp-card__text">
+              <span class="kp-card__title">Iptek</span>
+              <span class="kp-card__sub">Ristek, Pendampingan</span>
+            </span>
+          </button>
+        </li>
+        <li class="kp-feeder">
+          <button type="button" class="kp-card" data-dept="minfo">
+            <span class="kp-card__photo"><img src="img/kepengurusan/minfo/1.webp" width="720" height="960" alt="" loading="lazy" decoding="async"></span>
+            <span class="kp-card__text">
+              <span class="kp-card__title">Minfo</span>
+              <span class="kp-card__sub">Media Informasi, Media Kreatif</span>
+            </span>
+          </button>
+        </li>
+        <li class="kp-feeder">
+          <button type="button" class="kp-card" data-dept="humaniora">
+            <span class="kp-card__photo"><img src="img/kepengurusan/personalia/1.webp" width="720" height="960" alt="" loading="lazy" decoding="async"></span>
+            <span class="kp-card__text">
+              <span class="kp-card__title">Humaniora</span>
+              <span class="kp-card__sub">Personalia, Humas, Internal</span>
+            </span>
+          </button>
+        </li>
+      </ul>
     </section>
   </main>
 
