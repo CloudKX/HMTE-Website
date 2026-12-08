@@ -2,22 +2,22 @@
   "items": [
     {
       "title": "E-Magz Edisi 9 Vol.1",
-      "id": 4,
+      "id": 2,
       "description": "Kumpulan konten E-MAGZ EDISI 9 HMTE UNSOED 2026",
       "coverSrc": "/img/uploads/screenshot-2026-09-01-131334-png.webp",
       "pdfLink": "   https://drive.google.com/file/d/1IMcdXTiuP_GmjQrzuXoijYMf65dSWdse/preview",
       "date": "2026-06-02"
     },
     {
-      "id": 5,
+      "id": 6,
       "title": "E-Magz Edisi 9 Vol.3",
       "pdfLink": "https://drive.google.com/file/d/1LUtTI0w1_bNsM-ETbCSZULRHiN2bbPVh/preview",
-      "coverSrc": "/img/uploads/pdf-emagz-9-2_pages-to-jpg-0001.webp",
+      "coverSrc": "/img/uploads/pdf-emagz-9-2_pages-to-jpg-0001.jpg",
       "date": "2026-12-05",
       "description": "Kumpulan konten E-MAGZ EDISI 9 HMTE UNSOED 2026"
     },
     {
-      "id": 12,
+      "id": 4,
       "title": "E-Magz Edisi 8 Vol.4",
       "description": "E-MAGZ HMTE UNSOED Edisi 8: Rekomendasi Alat Elektronik dan Tips Hidup Hemat Anak Kost dafafa",
       "coverSrc": "/img/emagz/Vol4.jpg",
