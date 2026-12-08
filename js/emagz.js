@@ -14,7 +14,10 @@ async function fetchEmagzData() {
     if (response.ok) {
       const data = await response.json();
       // CMS menyimpan daftar di dalam key "items" (berdasarkan config.yml)
-      window.emagzData = data.items || [];
+      // Urutkan dari tanggal rilis terbaru ke terlama
+      window.emagzData = (data.items || []).slice().sort(function(a, b) {
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
     } else {
       console.warn("File emagz.json belum ada atau gagal dimuat.");
     }
@@ -41,7 +44,7 @@ function createEmagzCardHTML(edition, index = 0) {
   return `
     <a href="${readerLink}" class="emagz-card" style="transition-delay:${delayMs}ms" data-index="${index}">
       <div class="emagz-card-cover">
-        <span class="emagz-card-edition-badge">Vol. ${edition.id}</span>
+        <span class="emagz-card-edition-badge">Vol. ${(/vol\.?\s*(\d+)/i.exec(edition.title) || [])[1] || edition.id}</span>
         <img
           src="${imageSrc}"
           alt="${edition.title}"
@@ -146,11 +149,20 @@ async function loadEmagzArchivePage() {
     return;
   }
 
-  // Urutkan dari ID terbesar (terbaru) ke terkecil
-  var sorted = window.emagzData.slice().sort(function(a, b) { return b.id - a.id; });
+  // Data sudah terurut di fetchEmagzData()
+  var sorted = window.emagzData;
 
+  // Kelompokkan per tahun rilis: judul tahun selebar grid, lalu kartunya
+  var lastYear = null;
   container.innerHTML = sorted.map(function(ed, i) {
-    return createEmagzCardHTML(ed, i);
+    var year = String(ed.date || '').substring(0, 4) || 'Lainnya';
+    var heading = '';
+    if (year !== lastYear) {
+      lastYear = year;
+      heading = '<h2 style="grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:1.25rem;font-weight:900;color:#0fbc6d;">' +
+        year + '<span style="flex:1;height:1px;background:rgba(15,188,109,0.25);"></span></h2>';
+    }
+    return heading + createEmagzCardHTML(ed, i);
   }).join('');
 
   observeEmagzCards(container);
