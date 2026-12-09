@@ -47,6 +47,14 @@
       "coverSrc": "/img/emagz/Vol1.jpg",
       "pdfLink": "/img/emagz/1.pdf",
       "date": "2025-01-01"
+    },
+    {
+      "pdfLink": "https://drive.google.com/file/d/1E2Ky55Bo44uvGjy5nOG1eJ1cS4tWSJBY/preview",
+      "title": "E-Magz Edisi 9 Vol.2",
+      "id": 2,
+      "description": "Kumpulan konten E-MAGZ EDISI 9 HMTE UNSOED 2026",
+      "date": "2026-09-05",
+      "coverSrc": "/img/uploads/0.jpg"
     }
   ]
 }
