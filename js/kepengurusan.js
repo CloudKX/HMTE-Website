@@ -126,7 +126,7 @@
       ]
     },
     minfo: {
-      title: 'Minfo', sub: '2 Divisi', icon: 'fa-photo-video', grad: ['#f97316', '#c2410c'],
+      title: 'Kominfo', sub: '2 Divisi', icon: 'fa-photo-video', grad: ['#f97316', '#c2410c'],
       divisi: [
         { key: 'medkominfo', icon: 'fa-newspaper', color: '#fb923c', label: 'Media Informasi' },
         { key: 'medkreatif', icon: 'fa-paint-brush', color: '#f472b6', label: 'Media Kreatif' }
